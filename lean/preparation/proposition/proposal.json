@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $N\\ge 3$",
+      "id": "vertex-count",
+      "lean_fragment": "∀ N : ℕ, 3 ≤ N → wishpool_cyclicSnapFactor N < wishpool_cyclicSnapFactor (N + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $P_N(X)=2X^{N-2}+\\sum_{j=0}^{N-3}X^j$",
+      "id": "characteristic-factor",
+      "lean_fragment": "noncomputable def wishpool_cyclicSnapPoly (n : ℕ) : Polynomial ℂ :=\n  Polynomial.C (2 : ℂ) * Polynomial.X ^ n +\n    Finset.sum (Finset.range n) (fun j => (Polynomial.X : Polynomial ℂ) ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $C_N=\\max\\{\\,|z|\\mid z\\in\\mathbb{C},\\ P_N(z)=0\\,\\}$. In cyclic snap, each step moves the current vertex to the midpoint of its two neighbors. The factor $C_N$ measures convergence per vertex update.",
+      "id": "root-modulus-and-update",
+      "lean_fragment": "noncomputable def wishpool_cyclicSnapFactor (N : ℕ) : ℝ :=\n  sSup (Set.image (fun z : ℂ => ‖z‖) {z | (wishpool_cyclicSnapPoly (N - 2)).IsRoot z})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $C_N<C_{N+1}$ hold for every natural number $N\\ge 3$?",
+      "id": "strict-adjacent-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 3 ≤ N → wishpool_cyclicSnapFactor N < wishpool_cyclicSnapFactor (N + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb8b921b0420f59d7705b28fe2b1b02b49c1a1b5",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition compares the factors for every pair of consecutive polygon sizes starting at three. The Lean file specifies the factor as the supremum of the moduli of the complex roots of the characteristic factor.",
+      "credit": "Nicolas Jose Alvarez, Jiaxuan Chen, Anna Dietrich, Steven J. Miller, Uihyeon Lee, Max Weinreich, and Chenzixi Zhao posed the monotonicity question in arXiv:2611.37654v1, Section 4(f). The subsequent strict comparison is proved by the TrureTuring theorem CyclicSnapMonotonicity.C_N_lt_succ at the cited fixed revision.",
+      "motivation": "The dominant nonconstant mode of the cyclic-snap recurrence determines the generic rate of collapse per vertex update. Proposition 3.4 gives the limiting value of its factor as the vertex count grows.",
+      "statement": "For each natural number $N\\ge 3$, let $P_N(X)=2X^{N-2}+\\sum_{j=0}^{N-3}X^j$ and let $C_N=\\max\\{\\,|z|\\mid z\\in\\mathbb{C},\\ P_N(z)=0\\,\\}$. In cyclic snap, each step moves the current vertex to the midpoint of its two neighbors. The factor $C_N$ measures convergence per vertex update.\n\nDoes $C_N<C_{N+1}$ hold for every natural number $N\\ge 3$?",
+      "title": "Strict monotonicity of the cyclic-snap convergence factor"
+    },
+    "zh": {
+      "contribution": "登记命题从三个顶点开始比较每对相邻顶点数的收敛因子。Lean 用特征因子的复根模长集合的上确界定义这一量。",
+      "credit": "Nicolas Jose Alvarez、Jiaxuan Chen、Anna Dietrich、Steven J. Miller、Uihyeon Lee、Max Weinreich 和 Chenzixi Zhao 在 arXiv:2611.37654v1 第 4 节 (f) 提出单调性问题。TrureTuring 在所引固定提交的定理 CyclicSnapMonotonicity.C_N_lt_succ 给出严格比较的证明。",
+      "motivation": "循环逐点更新递推的最大非平凡特征值模长决定一般初始多边形靠近共同极限的速率。原文命题 3.4 求出顶点数趋于无穷时该因子的极限。",
+      "statement": "对每个满足 $N\\ge 3$ 的自然数 $N$，令 $P_N(X)=2X^{N-2}+\\sum_{j=0}^{N-3}X^j$，并令 $C_N=\\max\\{\\,|z|\\mid z\\in\\mathbb{C},\\ P_N(z)=0\\,\\}$。循环逐点更新的每一步都把当前顶点移到两个相邻顶点的中点。$C_N$ 是每次顶点更新的收敛因子。\n\n对所有满足 $N\\ge 3$ 的自然数 $N$，是否都有 $C_N<C_{N+1}$？",
+      "title": "循环逐点更新收敛因子的严格单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192604-B58E-CyclicSnapConvergenceFactorMonotonicity",
+  "review_scope": {
+    "boundary_cases": "At N = 3 the sum contains only the constant term and the polynomial is 2X + 1. The premise ensures that N − 2 is positive at both adjacent sizes.",
+    "correspondence": {
+      "conclusion": "For each admitted N the factor at N is strictly smaller than the factor at N + 1. This is the strict reading of increases adopted in the archived problem.",
+      "correspondence": "The leading monomial and finite sum define the characteristic factor at n = N − 2. The real supremum of the norm image of its complex roots equals the maximum. The final Lean declaration expresses the strict adjacent comparison.",
+      "definitions": "Definition 1.1 gives the local midpoint update. Lemma 3.2 gives the characteristic factor. The page 7 recurrence and page 10 definition identify the convergence factor as the maximum complex root modulus.",
+      "hypotheses": "The vertex count is a natural number at least three. The complex roots range over the entire characteristic factor, with no geometric restriction on a polygon in the quantified Lean proposition.",
+      "reviewer": "site-review-N2EjtvINU-sdR_pEftZTkZ-XL0IHGggd_94oYjL3-Js",
+      "scope": "This target covers Section 4(f) with one vertex update as the time unit. The separately posed questions in Section 4(a) through (e) have their own source coordinates.",
+      "source_statement": "The seven authors ask in arXiv:2611.37654v1, Section 4(f), page 11, whether the per-vertex update convergence factor increases with the number of vertices."
+    },
+    "dependencies": "The target uses Mathlib polynomial roots, finite sums, the complex norm and the real supremum. The cited upstream theorem provides the full proof for the same definitions.",
+    "domains": "N has type ℕ, the polynomial has coefficients in ℂ, and the norm of each complex root and its supremum lie in ℝ.",
+    "nonvacuity": "The lower bound admits every natural count from three onward. At each such count the polynomial has positive degree and a finite nonempty complex root set.",
+    "preparer": "site-publication-cb8b921b0420f59d7705b28fe2b1b02b49c1a1b5",
+    "reviewer": "site-review-N2EjtvINU-sdR_pEftZTkZ-XL0IHGggd_94oYjL3-Js",
+    "source_sha256": "9ad8bd77bc272fa24debcb4cd9878d71c0d1174af265ac635d1e006aa68a2097",
+    "target_digest": "ce0961636e4a7b4f611f9a1c0ae843485356fca624b07535cc82423a17d837f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicolas Jose Alvarez",
+      "Jiaxuan Chen",
+      "Anna Dietrich",
+      "Steven J. Miller",
+      "Uihyeon Lee",
+      "Max Weinreich",
+      "Chenzixi Zhao"
+    ],
+    "locator": "arXiv:2611.37654v1, §4(f), p. 11 (HTML anchor S4.I1.i6). “We suspect that the convergence rate $C_N$ increases in $N$, but we did not find a proof. Intuitively, it seems reasonable to guess that increasing the number of vertices causes more lag time for the convergence phenomenon to take effect.” The polynomial and factor are specified in §3 on pp. 5, 7 and 10.",
+    "path": "README.md",
+    "prior_credit": "The seven authors posed the question in §4(f). TrureTuring's CyclicSnapMonotonicity.C_N_lt_succ at 5f1bb01d92f79c036c93b564d2a7931573620ef4 proves $C_N<C_{N+1}$ for every natural number $N\\ge 3$.",
+    "revision": "cb8b921b0420f59d7705b28fe2b1b02b49c1a1b5",
+    "sha256": "9ad8bd77bc272fa24debcb4cd9878d71c0d1174af265ac635d1e006aa68a2097"
+  },
+  "source_digest": "9ad8bd77bc272fa24debcb4cd9878d71c0d1174af265ac635d1e006aa68a2097",
+  "sources": {
+    "README.md": {
+      "sha256": "9ad8bd77bc272fa24debcb4cd9878d71c0d1174af265ac635d1e006aa68a2097"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Polynomial.Basic\n\n/-- The polynomial for a polygon with `n + 2` vertices. -/\nnoncomputable def wishpool_cyclicSnapPoly (n : ℕ) : Polynomial ℂ :=\n  Polynomial.C (2 : ℂ) * Polynomial.X ^ n +\n    Finset.sum (Finset.range n) (fun j => (Polynomial.X : Polynomial ℂ) ^ j)\n\n/-- The maximal modulus of the complex roots for `N ≥ 3`, per vertex update. -/\nnoncomputable def wishpool_cyclicSnapFactor (N : ℕ) : ℝ :=\n  sSup (Set.image (fun z : ℂ => ‖z‖) {z | (wishpool_cyclicSnapPoly (N - 2)).IsRoot z})\n\n/-- The cyclic-snap factor strictly increases with the number of vertices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 3 ≤ N → wishpool_cyclicSnapFactor N < wishpool_cyclicSnapFactor (N + 1)\n",
+    "state": "preparing",
+    "target_digest": "ce0961636e4a7b4f611f9a1c0ae843485356fca624b07535cc82423a17d837f4"
+  },
+  "target_id": "proposition"
+}
