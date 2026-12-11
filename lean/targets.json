@@ -24,6 +24,30 @@
           "value": "命题 3.4 证明 $C_N$ 趋于 $1$。严格不等式进一步确定每一对相邻顶点数的收敛因子大小。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 3 the sum contains only the constant term and the polynomial is 2X + 1. The premise ensures that N − 2 is positive at both adjacent sizes.",
+        "correspondence": {
+          "conclusion": "For each admitted N the factor at N is strictly smaller than the factor at N + 1. This is the strict reading of increases adopted in the archived problem.",
+          "correspondence": "The leading monomial and finite sum define the characteristic factor at n = N − 2. The real supremum of the norm image of its complex roots equals the maximum. The final Lean declaration expresses the strict adjacent comparison.",
+          "definitions": "Definition 1.1 gives the local midpoint update. Lemma 3.2 gives the characteristic factor. The page 7 recurrence and page 10 definition identify the convergence factor as the maximum complex root modulus.",
+          "hypotheses": "The vertex count is a natural number at least three. The complex roots range over the entire characteristic factor, with no geometric restriction on a polygon in the quantified Lean proposition.",
+          "reviewer": "site-review-N2EjtvINU-sdR_pEftZTkZ-XL0IHGggd_94oYjL3-Js",
+          "scope": "This target covers Section 4(f) with one vertex update as the time unit. The separately posed questions in Section 4(a) through (e) have their own source coordinates.",
+          "source_statement": "The seven authors ask in arXiv:2611.37654v1, Section 4(f), page 11, whether the per-vertex update convergence factor increases with the number of vertices."
+        },
+        "dependencies": "The target uses Mathlib polynomial roots, finite sums, the complex norm and the real supremum. The cited upstream theorem provides the full proof for the same definitions.",
+        "domains": "N has type ℕ, the polynomial has coefficients in ℂ, and the norm of each complex root and its supremum lie in ℝ.",
+        "evidence": {
+          "audit_sha256": "339e093994cba143726136957c90efc5a4a68c00f9d80dedb9e61487fb29cb81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "443904fc65971f7573999895bdc18bb920208d72db8519a67fda1cf97e4be84e"
+        },
+        "nonvacuity": "The lower bound admits every natural count from three onward. At each such count the polynomial has positive degree and a finite nonempty complex root set.",
+        "preparer": "site-publication-cb8b921b0420f59d7705b28fe2b1b02b49c1a1b5",
+        "reviewer": "site-review-N2EjtvINU-sdR_pEftZTkZ-XL0IHGggd_94oYjL3-Js",
+        "source_sha256": "9ad8bd77bc272fa24debcb4cd9878d71c0d1174af265ac635d1e006aa68a2097",
+        "target_digest": "ce0961636e4a7b4f611f9a1c0ae843485356fca624b07535cc82423a17d837f4"
+      },
       "source": {
         "authors": [
           "Nicolas Jose Alvarez",
@@ -40,7 +64,7 @@
         "revision": "cb8b921b0420f59d7705b28fe2b1b02b49c1a1b5",
         "sha256": "9ad8bd77bc272fa24debcb4cd9878d71c0d1174af265ac635d1e006aa68a2097"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce0961636e4a7b4f611f9a1c0ae843485356fca624b07535cc82423a17d837f4"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case N = 3 is the first comparison. Both arguments N and N + 1 give positive polynomial degree.",
+      "clause": "vertex-count",
+      "conclusion": "Every natural count meeting the lower bound enters the strict comparison of the factors at N and N + 1.",
+      "definitions": "N counts vertices as in Definition 1.1. The degree parameter in the polynomial is the natural difference N − 2.",
+      "dependencies": "The domain uses Lean natural-number order and addition. The lower bound also ensures exact subtraction by two in the characteristic factor.",
+      "hypotheses": "The original spectral argument takes N ≥ 3 and Lemma 3.2 states that range. The frozen premise 3 ≤ N includes its endpoint.",
+      "nonvacuity": "The domain contains all counts from three upward, and the adjacent comparison uses two defined root-modulus maxima at its first instance.",
+      "quantifiers": "The manuscript says for each natural number and the target binds one universal N of type ℕ.",
+      "scope_and_credit": "The size parameter comes from the seven authors’ polygon problem in Section 4(f) and the spectral setup of Section 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 3, Finset.range 1 contributes X to the power zero once, giving 2X + 1.",
+      "clause": "characteristic-factor",
+      "conclusion": "The leading coefficient is two, the leading exponent is N − 2, and the lower powers each appear with coefficient one.",
+      "definitions": "With n = N − 2, Polynomial.C (2 : ℂ) times Polynomial.X to the n plus the Finset.range n sum represents the stated polynomial.",
+      "dependencies": "The Lean fragment uses Mathlib’s Polynomial.C and Polynomial.X and the finite sum over Finset.range n.",
+      "hypotheses": "The shared premise 3 ≤ N ensures n ≥ 1. The sum contains the powers from zero through n − 1 and uses complex coefficients.",
+      "nonvacuity": "The leading monomial has strictly larger degree than every term in the sum and its coefficient two is nonzero over ℂ.",
+      "quantifiers": "For each admitted N the formula defines a polynomial applicable to every complex input and includes every index j in the finite prescribed range.",
+      "scope_and_credit": "The polynomial is the factor in the original authors’ Lemma 3.2 on page 5 and in the characteristic factorization on page 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 3 the unique root of 2X + 1 is −1/2, which gives an attained root modulus of 1/2.",
+      "clause": "root-modulus-and-update",
+      "conclusion": "The real value is the maximum root modulus for a single vertex update. Section 3 advances the recurrence by one update and Section 5 counts N updates per sweep.",
+      "definitions": "The paper’s nontrivial eigenvalues on page 7 are the roots of the factor. Its page 10 maximum matches sSup of their norms because the set has a greatest element.",
+      "dependencies": "Polynomial.IsRoot supplies the set predicate, the complex norm supplies the real image, and the upstream snapPoly_has_max records attainment for positive degree.",
+      "hypotheses": "For N ≥ 3 the characteristic factor has positive degree and complex coefficients. The polynomial root theorem provides a root and the nonzero polynomial has finitely many roots.",
+      "nonvacuity": "The factor has a nonempty finite complex root set at every admitted size, so its norm image has an attained maximum and is bounded above.",
+      "quantifiers": "For each admitted N the root condition ranges over all complex z, and the image maps each root to its real norm.",
+      "scope_and_credit": "The rate definition comes from the original authors’ Section 3. Definition 1.1 and Sections 3 and 5 determine the one-vertex update convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same strict inequality is required between the three-vertex and four-vertex factors, as well as every later adjacent pair.",
+      "clause": "strict-adjacent-comparison",
+      "conclusion": "The strict real inequality points from the factor at N to the larger factor at N + 1. This captures the archived strict interpretation of increases.",
+      "definitions": "Both sides use the same root-modulus factor function applied to their respective counts and characteristic polynomial degrees.",
+      "dependencies": "The target depends on the frozen factor definition. The pinned C_N_lt_succ theorem proves precisely this order after unfolding the polynomial and factor definitions.",
+      "hypotheses": "The comparison uses 3 ≤ N as its only premise and thereby also gives 3 ≤ N + 1.",
+      "nonvacuity": "The first pair already consists of two well-defined maxima from nonconstant complex polynomials, and every greater N supplies another adjacent pair.",
+      "quantifiers": "The Lean target asks for the comparison for every natural N at least three, with the right-hand count determined by N + 1.",
+      "scope_and_credit": "The seven paper authors posed Section 4(f). TrureTuring’s fixed Lean declaration supplies the later proof of the strict per-update claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "443904fc65971f7573999895bdc18bb920208d72db8519a67fda1cf97e4be84e",
+  "repository": "lean4human/L4H-20261210-192604-B58E-CyclicSnapConvergenceFactorMonotonicity",
+  "reviewer_operation": "site-review-N2EjtvINU-sdR_pEftZTkZ-XL0IHGggd_94oYjL3-Js",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript captures the complete Section 4(f) question under the strict interpretation of increases fixed in the dossier. Definition 1.1 and Sections 3 and 5 establish the update convention, the natural size range, the characteristic factor and the maximum complex root modulus. The Lean target expresses the strict adjacent comparison at every admitted size. Section 4(a) through (e) contains separate questions, recorded at their original coordinates.",
+  "source_digest": "9ad8bd77bc272fa24debcb4cd9878d71c0d1174af265ac635d1e006aa68a2097",
+  "target_id": "proposition"
+}
